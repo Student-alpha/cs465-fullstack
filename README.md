@@ -1,3 +1,3 @@
 # cs465-fullstack
-Eric L Foster
+Eric L Foster<br>
 CS-465 Full Stack Development with MEAN
