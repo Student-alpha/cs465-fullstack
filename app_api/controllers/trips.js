@@ -17,13 +17,15 @@ const tripsList = async (req, res) => {
     }
 };
 // GET: /api/trips/:tripCode - Returns a specific trip
+//instead of promises a try catch block is implemented here
+//sequential read of the code with async execution 
 const tripsFindByCode = async (req, res) => {
-    try {
+    try { 
         const trips = await Model
             .find({ code: req.params.tripCode })
             .exec();
 
-        if (trips.length === 0) {
+        if (trips.length === 0) { // prevents return of empty array from mongoose
             return res.status(404).json({
                 message: 'Trip not found'
             });

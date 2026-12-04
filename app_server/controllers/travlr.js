@@ -10,7 +10,8 @@ const options = {
 const travel = async (req, res) => {
     try {
         const response = await fetch(tripsEndpoint, options);
-
+        // fetch throws no execption with 404 or 500 response 
+        // below if addresses the issue 
         if (!response.ok) {
             return res.status(response.status).send('Error retrieving trips');
         }
