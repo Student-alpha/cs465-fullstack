@@ -1,0 +1,4 @@
+{
+    "typescript.tsdk": "app_admin/node_modules/typescript/lib",
+    "js/ts.tsdk.path": "app_admin/node_modules/typescript/lib"
+}
