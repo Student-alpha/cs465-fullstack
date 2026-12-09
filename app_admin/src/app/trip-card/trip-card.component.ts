@@ -1,3 +1,4 @@
+import { AuthenticationService } from '../services/authentication.service';
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -18,9 +19,12 @@ export class TripCardComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private tripDataService: TripDataService
-  ) {}
-
+    private tripDataService: TripDataService,
+    private authenticationService: AuthenticationService
+) { }
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+    }
   ngOnInit(): void {}
 
   // Navigate to the selected trip's edit form

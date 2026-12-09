@@ -1,3 +1,4 @@
+require('dotenv').config();
 var createError = require('http-errors');
 var express = require('express');
 require('./app_api/models/db');
@@ -5,6 +6,8 @@ var path = require('path');
 var hbs = require('hbs');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var passport = require('passport');
+require('./app_api/config/passport');
 
 var apiRouter = require('./app_api/routes/index');
 var indexRouter = require('./app_server/routes/index');
@@ -53,6 +56,18 @@ app.use('/about', aboutRouter);
 app.use('/contact', contactRouter);
 
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(passport.initialize());
+
+// Catch unauthorized errors and return 401
+app.use((err, req, res, next) => {
+    if (err.name === 'UnauthorizedError') {
+        return res.status(401).json({
+            message: 'Unauthorized access'
+        });
+    }
+
+    next(err);
+});
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

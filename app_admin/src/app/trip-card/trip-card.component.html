@@ -21,13 +21,15 @@
     <div class="d-flex gap-2">
      <button type="button"
           class="btn btn-primary"
-          (click)="editTrip(trip)">
+          (click)="editTrip(trip)"
+          *ngIf="isLoggedIn()">
         Edit Trip
       </button>
 
   <button type="button"
           class="btn btn-danger"
-          (click)="deleteTrip(trip)">
+          (click)="deleteTrip(trip)"
+          *ngIf="isLoggedIn()">
     Delete Trip
   </button>
 </div>

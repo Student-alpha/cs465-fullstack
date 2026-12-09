@@ -2,47 +2,64 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Trip } from '../models/trip';
+import { User } from '../models/user';
+import { AuthResponse } from '../models/auth-response';
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class TripDataService {
 
-  private apiUrl = 'http://localhost:3000/api/trips';
+    private baseUrl = 'http://localhost:3000/api';
+    private apiUrl = `${this.baseUrl}/trips`;
 
-  constructor(private http: HttpClient) {}
+    constructor(private http: HttpClient) { }
 
-  // GET: Retrieve all trips
-  public getTrips(): Observable<Trip[]> {
-    return this.http.get<Trip[]>(this.apiUrl);
-  }
+    public getTrips(): Observable<Trip[]> {
+        return this.http.get<Trip[]>(this.apiUrl);
+    }
 
-  // POST: Add a new trip
-  public addTrip(trip: Trip): Observable<Trip> {
-    return this.http.post<Trip>(this.apiUrl, trip);
-  }
+    public addTrip(trip: Trip): Observable<Trip> {
+        return this.http.post<Trip>(this.apiUrl, trip);
+    }
 
-  // GET: Retrieve a specific trip
-  public getTrip(tripCode: string): Observable<Trip[]> {
-    return this.http.get<Trip[]>(
-      `${this.apiUrl}/${tripCode}`
-    );
-  }
+    public getTrip(tripCode: string): Observable<Trip[]> {
+        return this.http.get<Trip[]>(`${this.apiUrl}/${tripCode}`);
+    }
 
-  // PUT: Update an existing trip
-  public updateTrip(tripCode: string, trip: Trip): Observable<Trip> {
-    return this.http.put<Trip>(
-      `${this.apiUrl}/${tripCode}`, trip
-    );
-  }
-  // DELETE: Remove an existing trip
-  public deleteTrip(tripCode: string): Observable<{
-    message: string;
-    trip: Trip;
-  }> {
-    return this.http.delete<{
-      message: string;
-      trip: Trip;
-    }>(`${this.apiUrl}/${tripCode}`);
-  }
+    public updateTrip(tripCode: string, trip: Trip): Observable<Trip> {
+        return this.http.put<Trip>(`${this.apiUrl}/${tripCode}`, trip);
+    }
+
+    public deleteTrip(tripCode: string): Observable<{message: string; trip: Trip}> {
+        return this.http.delete<{message: string; trip: Trip}>(
+            `${this.apiUrl}/${tripCode}`
+        );
+    }
+
+    public login(user: User, passwd: string): Observable<AuthResponse> {
+        return this.handleAuthAPICall('login', user, passwd);
+    }
+
+    public register(user: User, passwd: string): Observable<AuthResponse> {
+        return this.handleAuthAPICall('register', user, passwd);
+    }
+
+    private handleAuthAPICall(
+        endpoint: string,
+        user: User,
+        passwd: string
+    ): Observable<AuthResponse> {
+
+        const formData = {
+            name: user.name,
+            email: user.email,
+            password: passwd
+        };
+
+        return this.http.post<AuthResponse>(
+            `${this.baseUrl}/${endpoint}`,
+            formData
+        );
+    }
 }
